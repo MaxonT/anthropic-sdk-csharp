@@ -1,0 +1,16 @@
+name: Anthropic 327 focused tests
+on:
+  push:
+    branches: ['tmp/ci-*']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test src/Anthropic.Tests/Anthropic.Tests.csproj --framework net8.0 --filter 'FullyQualifiedName~AnthropicClientBetaExtensionsTests|FullyQualifiedName~AnthropicClientExtensionsTests'
